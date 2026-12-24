@@ -1,0 +1,25 @@
+import sys
+ 
+def solve():
+    input = sys.stdin.readline
+    t = int(input())
+    for _ in range(t):
+        n, m = map(int, input().split())
+        wall = [input().strip() for _ in range(n)]
+        
+        wall.sort(key=lambda x: x.count('#'))
+        
+        p = True
+        
+        for i in range(n - 1):
+            for j in range(m):
+                if wall[i][j] == '#' and wall[i + 1][j] == '.':
+                    p = False
+                    break
+            if not p:
+                break
+        
+        print('YES' if p else 'NO')
+        
+        
+solve()
